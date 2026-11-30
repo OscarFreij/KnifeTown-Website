@@ -4,8 +4,8 @@ require_once "../private_html/container.php";
 header('Content-Type: application/xml; charset=UTF-8');
 
 $pagesDir = __DIR__.'/../private_html/pages/';
-$files = ['home' => 'home.php', 'menu' => 'menu.php', 'about' => 'about.php', 'findus' => 'findus.php', 'contact' => 'contact.php'];
-$priority = ['home' => '1.0', 'menu' => '0.9', 'findus' => '0.8', 'about' => '0.6', 'contact' => '0.5'];
+$files = ['home' => 'home.php', 'menu' => 'menu.php', 'about' => 'about.php', 'findus' => 'findus.php', 'contact' => 'contact.php', 'privacy' => 'privacy.php'];
+$priority = ['home' => '1.0', 'menu' => '0.9', 'findus' => '0.8', 'about' => '0.6', 'contact' => '0.5', 'privacy' => '0.2'];
 
 echo '<?xml version="1.0" encoding="UTF-8"?>', "\n";
 ?>

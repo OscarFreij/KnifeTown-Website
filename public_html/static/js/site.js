@@ -156,6 +156,66 @@
         }
     });
 
+    /* ---------- Cookie consent (Consent Mode v2) ---------- */
+    var consentBox = doc.querySelector('[data-consent]');
+
+    function removeAnalyticsCookies() {
+        var host = location.hostname;
+        var domains = ['', host, '.' + host, '.' + host.replace(/^www\./, '')];
+        doc.cookie.split(';').forEach(function (c) {
+            var name = c.split('=')[0].trim();
+            if (!/^_ga(_|$)|^_gid$|^_gat/.test(name)) return;
+            domains.forEach(function (d) {
+                doc.cookie = name + '=; Max-Age=0; path=/' + (d ? '; domain=' + d : '');
+            });
+        });
+    }
+
+    function saveConsent(analytics) {
+        try { localStorage.setItem('ktb_consent', JSON.stringify({ analytics: analytics, t: Date.now() })); } catch (e) {}
+        if (typeof window.gtag === 'function') {
+            window.gtag('consent', 'update', { analytics_storage: analytics ? 'granted' : 'denied' });
+        }
+        // Lets GTM fire tags that wait for consent on this same page view
+        window.dataLayer.push({ event: 'consent_update', analytics_consent: analytics ? 'granted' : 'denied' });
+        if (!analytics) removeAnalyticsCookies();
+        doc.documentElement.classList.add('consent-given');
+        if (consentBox) consentBox.hidden = true;
+    }
+
+    function openConsent() {
+        if (!consentBox) return;
+        consentBox.hidden = false;
+        var first = consentBox.querySelector('button');
+        if (first) first.focus();
+    }
+
+    if (consentBox) {
+        if (!doc.documentElement.classList.contains('consent-given')) consentBox.hidden = false;
+        consentBox.addEventListener('click', function (e) {
+            var btn = e.target.closest('[data-consent-choice]');
+            if (btn) saveConsent(btn.getAttribute('data-consent-choice') === 'accept');
+        });
+    }
+    doc.querySelectorAll('[data-consent-open]').forEach(function (btn) {
+        btn.addEventListener('click', openConsent);
+    });
+
+    /* ---------- Click-to-load Google map ---------- */
+    doc.querySelectorAll('[data-map-load]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var holder = btn.closest('[data-map-src]');
+            var iframe = doc.createElement('iframe');
+            iframe.title = 'Karta till Knifetown Burgers';
+            iframe.src = holder.getAttribute('data-map-src');
+            iframe.loading = 'lazy';
+            iframe.referrerPolicy = 'no-referrer-when-downgrade';
+            iframe.allowFullscreen = true;
+            holder.replaceWith(iframe);
+            track('map_load', {});
+        });
+    });
+
     /* ---------- Contact form ---------- */
     var form = doc.querySelector('[data-contact-form]');
     if (form) {

@@ -1,6 +1,8 @@
 <?php
     ob_start();
-    if (session_status() != PHP_SESSION_ACTIVE) {
+
+    // Only the editor needs a session. Public visitors get no cookies before consent.
+    if (($_GET['page'] ?? null) === 'edit' && session_status() != PHP_SESSION_ACTIVE) {
         session_start();
     }
 
@@ -14,6 +16,7 @@
         'about'   => ['Om oss', 'Historien om Knifetown Burgers – från matvagn i Knivsta till restaurang i Uppsala.'],
         'findus'  => ['Hitta oss', 'Adress, karta och öppettider för Knifetown Burgers i Uppsala.'],
         'contact' => ['Kontakt', 'Kontakta Knifetown Burgers.'],
+        'privacy' => ['Integritet & cookies', 'Så hanterar Knifetown Burgers personuppgifter och cookies.'],
     ];
 
     $page = isset($_GET['page']) && is_string($_GET['page']) ? $_GET['page'] : 'home';

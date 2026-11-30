@@ -1343,6 +1343,82 @@ body.nav-open .site-header { background: transparent; border-color: transparent;
 }
 .socials a:hover { background: var(--ember); border-color: var(--ember); color: var(--ember-ink); transform: translateY(-2px); }
 
+/* ---------- Cookie consent ---------- */
+.consent {
+    position: fixed;
+    left: 20px;
+    bottom: 20px;
+    z-index: 90;
+    width: min(420px, calc(100vw - 40px));
+    padding: 1.4rem 1.5rem 1.3rem;
+    background: rgba(27, 23, 19, .97);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--line-2);
+    border-radius: var(--radius);
+    box-shadow: 0 30px 70px -20px rgba(0, 0, 0, .85);
+    animation: consentIn .5s var(--ease) both;
+}
+.consent[hidden] { display: none; }
+@keyframes consentIn { from { opacity: 0; transform: translateY(16px); } }
+.consent__title {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    margin: 0 0 .4rem;
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+.consent__title i { color: var(--ember-2); }
+.consent__text { margin: 0 0 1.1rem; font-size: .9rem; color: var(--muted); line-height: 1.55; }
+.consent__text a { color: var(--ember-2); }
+.consent__actions { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+/* Equal weight for both choices (IMY guidance: refusing must be as easy as accepting) */
+.btn--choice {
+    border-color: var(--line-2);
+    background: var(--surface-2);
+    color: var(--text);
+}
+.btn--choice:hover { border-color: var(--ember); color: var(--ember-2); }
+
+/* Click-to-load map */
+.map-consent {
+    height: 100%;
+    min-height: 520px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    padding: 2rem;
+    text-align: center;
+    color: var(--muted);
+    background:
+        linear-gradient(180deg, rgba(13, 11, 9, .55), rgba(13, 11, 9, .9)),
+        url("/static/media/images/opt/map.webp") center / cover;
+}
+.map-consent > i { font-size: 2.4rem; color: var(--ember); }
+.map-consent p { max-width: 26rem; margin: 0; font-size: .93rem; }
+.map-consent__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; }
+
+.site-footer__legal { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; align-items: center; }
+.site-footer__legal a { color: inherit; text-decoration: none; }
+.site-footer__legal a:hover, .site-footer__linkbtn:hover { color: var(--ember-2); }
+.site-footer__linkbtn {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+@media (max-width: 720px) {
+    .consent { left: 12px; right: 12px; bottom: 12px; width: auto; }
+    .map-consent { min-height: 360px; }
+}
+
 /* ---------- Reveal on scroll ---------- */
 .js .reveal {
     opacity: 0;

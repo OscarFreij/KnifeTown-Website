@@ -64,6 +64,26 @@ $schema = [
     <link rel="icon" type="image/png" href="/static/media/images/logo.png">
     <script>document.documentElement.classList.add('js');</script>
 
+    <!-- Consent Mode v2: everything denied until the visitor accepts (must run before GTM) -->
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+        ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
+        analytics_storage: 'denied', functionality_storage: 'granted', security_storage: 'granted',
+        wait_for_update: 500
+    });
+    try {
+        var ktbConsent = JSON.parse(localStorage.getItem('ktb_consent') || 'null');
+        // Ask again after 12 months
+        if (ktbConsent && Date.now() - ktbConsent.t < 31536000000) {
+            if (ktbConsent.analytics) gtag('consent', 'update', { analytics_storage: 'granted' });
+            document.documentElement.classList.add('consent-given');
+        }
+    } catch (e) {}
+    </script>
+
+    <?php if (functions::isProductionHost()) { /* Never send dev/staging traffic to GA4 */ ?>
     <!-- Google Tag Manager -->
     <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
     new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -71,11 +91,13 @@ $schema = [
     'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
     })(window,document,'script','dataLayer','GTM-WRVQ8PTZ');</script>
     <!-- End Google Tag Manager -->
+    <?php } ?>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Fonts & icons are self-hosted: no requests to Google/CDNs before consent -->
+    <link rel="preload" href="/static/fonts/fraunces-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/static/fonts/inter-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/<?=$asset('static/css/fonts.css')?>">
+    <link rel="stylesheet" href="/static/icons/bootstrap-icons/bootstrap-icons.min.css?v=1.11.3">
     <link rel="stylesheet" href="/<?=$asset('static/css/site.css')?>">
     <?php if ($page === 'home') { ?>
     <link rel="preload" as="image" href="/static/media/images/opt/hero-burger.webp" type="image/webp">
@@ -84,8 +106,6 @@ $schema = [
     <script type="application/ld+json"><?=json_encode($schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG)?></script>
 </head>
 <body class="page-<?=functions::e($page)?>">
-    <!-- Google Tag Manager (noscript) -->
-    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WRVQ8PTZ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <a class="skip-link" href="#main">Hoppa till innehållet</a>
 
@@ -103,6 +123,15 @@ $schema = [
     </main>
 
     <?php require __DIR__.'/../modules/footer.php'; ?>
+
+    <div class="consent" role="dialog" aria-modal="false" aria-labelledby="consent-title" aria-describedby="consent-text" hidden data-consent>
+        <p class="consent__title" id="consent-title"><i class="bi bi-cookie" aria-hidden="true"></i> Cookies</p>
+        <p class="consent__text" id="consent-text">Vi vill använda cookies för anonym besöksstatistik (Google Analytics) så att vi kan göra sajten bättre. Inget annat – ingen annonsering. <a href="<?=functions::url('privacy')?>">Läs mer</a></p>
+        <div class="consent__actions">
+            <button type="button" class="btn btn--choice" data-consent-choice="deny">Neka</button>
+            <button type="button" class="btn btn--choice" data-consent-choice="accept">Acceptera</button>
+        </div>
+    </div>
 
     <script src="/<?=$asset('static/js/site.js')?>" defer></script>
 </body>

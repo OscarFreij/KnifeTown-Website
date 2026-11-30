@@ -36,7 +36,11 @@
         </div>
         <div class="site-footer__bottom">
             <span>Knifetown Burgers <a class="site-footer__admin" href="/?page=edit" aria-label="Administration">&copy;</a> <?=date('Y')?></span>
-            <span>Webbplats av Oscar Freij</span>
+            <span class="site-footer__legal">
+                <a href="<?=functions::url('privacy')?>">Integritet &amp; cookies</a>
+                <button type="button" class="site-footer__linkbtn" data-consent-open>Cookie-inställningar</button>
+                <span>Webbplats av Oscar Freij</span>
+            </span>
         </div>
     </div>
 </footer>
