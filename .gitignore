@@ -3,3 +3,6 @@ vendor
 composer.lock
 .vscode
 sitemap.xml
+# User uploads from the editor (content, not code)
+public_html/static/media/images/uploads/*
+!public_html/static/media/images/uploads/.gitkeep

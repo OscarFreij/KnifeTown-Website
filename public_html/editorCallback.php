@@ -64,7 +64,7 @@ if (isset($_POST['cba'])) //cba stands for CallBack Action
             {
                 if (isset($_SESSION['superAdmin']) && $_SESSION['superAdmin'] == 1)
                 {
-                    $success = $container->functions()->createAccount($_POST['username'], $_POST['password']);
+                    $success = $container->functions()->changePasswordAsAdmin($_POST['username'], $_POST['password']);
                     if ($success)
                     {
                         http_response_code(201);

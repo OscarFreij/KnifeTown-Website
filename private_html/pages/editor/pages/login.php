@@ -1,30 +1,18 @@
-<?php
-if (isset($_SESSION['username'])) {
-    header('Location: ?page=edit&editorPage=general');
-}
-?>
-
-<div id="login-container" class="container pt-5 px-5 text-light">
-    <div class="mb-5 row position-relative">
-    <!--Banner position-->
-    <span class="w-100 fs-1 text text-center">Editor</span>
-    </div>
-    <div class="mb-3 row">
-        <label for="username" class="col-sm-2 col-form-label">Username</label>
-        <div class="col-sm-10">
-            <input type="text" class="form-control" id="username" value="">
+<main class="ed-login">
+    <img class="ed-login__logo" src="/static/media/images/logo.png" alt="Knifetown Burgers">
+    <h1>Editor</h1>
+    <p class="ed-login__sub">Logga in för att redigera webbplatsen.</p>
+    <form id="loginForm" novalidate>
+        <div class="mb-3">
+            <label for="username" class="form-label">Användarnamn</label>
+            <input type="text" class="form-control" id="username" name="username" autocomplete="username" required autofocus>
         </div>
-    </div>
-    <div class="mb-3 row">
-        <label for="password" class="col-sm-2 col-form-label">Password</label>
-        <div class="col-sm-10">
-            <input type="password" class="form-control" id="password">
+        <div class="mb-4">
+            <label for="password" class="form-label">Lösenord</label>
+            <input type="password" class="form-control" id="password" name="password" autocomplete="current-password" required>
         </div>
-    </div>
-    <div class="mb-3 row">
-        <button type="button" class="btn btn-primary" onclick="sendSigninQuerry()">Sign In</button>
-    </div>
-</div>
-
-<script src="static/js/login.js"></script>
-
+        <div class="alert alert-danger py-2 small d-none" role="alert" id="loginError">Fel användarnamn eller lösenord.</div>
+        <button type="submit" class="btn btn-primary w-100 py-2">Logga in</button>
+    </form>
+    <a class="ed-login__back" href="/"><i class="bi bi-arrow-left"></i> Tillbaka till webbplatsen</a>
+</main>

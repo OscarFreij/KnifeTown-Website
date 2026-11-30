@@ -1,8 +1,11 @@
-<div class="container text-center text-light">
-    <div class="row">
-        <span class="text fs-1">401</span>
+<section class="error-page">
+    <div class="container">
+        <p class="error-page__code">401</p>
+        <h1 class="page-hero__title">Du behöver logga in</h1>
+        <p class="page-hero__lead">Men grillen är fortfarande varm. Gå tillbaka till startsidan eller kolla in menyn.</p>
+        <div class="page-hero__actions">
+            <a class="btn btn--primary" href="/">Till startsidan</a>
+            <a class="btn btn--ghost" href="<?=functions::url('menu')?>">Se menyn</a>
+        </div>
     </div>
-    <div>
-        <span class="text fs-3">Unauthorized - Access Denied</span>
-    </div>
-</div>
+</section>
