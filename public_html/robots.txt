@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /*?page=edit
+Disallow: /editorCallback.php
+Disallow: /callback.php
+Disallow: /getRefreshToken.php
+
+Sitemap: https://knifetownburgers.se/sitemap.xml

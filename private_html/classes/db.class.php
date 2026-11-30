@@ -62,6 +62,44 @@ class db
     {
         return $this->pdo->quote($string);
     }
+
+    /**
+     * Run a prepared SELECT and return all rows as associative arrays.
+     */
+    public function select(string $query, array $params = []): array
+    {
+        try
+        {
+            $stmt = $this->pdo->prepare($query);
+            $stmt->execute($params);
+            return $stmt->fetchAll(PDO::FETCH_ASSOC);
+        }
+        catch(PDOException $e)
+        {
+            throw new Exception("PDO Querry Error: ".$e->getMessage(), 1);
+        }
+    }
+
+    /**
+     * Run a prepared INSERT/UPDATE/DELETE. Returns true on success.
+     */
+    public function run(string $query, array $params = []): bool
+    {
+        try
+        {
+            $stmt = $this->pdo->prepare($query);
+            return $stmt->execute($params);
+        }
+        catch(PDOException $e)
+        {
+            throw new Exception("PDO Querry Error: ".$e->getMessage(), 1);
+        }
+    }
+
+    public function lastInsertId(): int
+    {
+        return (int)$this->pdo->lastInsertId();
+    }
     
 }
 ?>

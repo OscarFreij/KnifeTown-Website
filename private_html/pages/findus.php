@@ -1,21 +1,32 @@
-<div class="container text-light">
-    <header class="row my-3">
-        <span class="fs-1 text-center text">
-            Hitta oss!
-        </span>
-    </header>
-    <div class="row">
-        <div class="container col-12 col-md-6">
-            <span class="fs-4 text">
-                Du kan hitta oss på adressen nedan eller via kartan! 
-            </span>
-            <br>
-            <span class="fs-5 text">
-                Adress: Kungsängsvägen 19B, 753 23 Uppsala
-            </span>
-        </div>
-        <div class="container col-12 col-ld-6">
-            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1691.407983902509!2d17.785137976135005!3d59.7255966634627!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x465fb9b9dd7058a5%3A0x8fb2e38fc016f6ca!2sKnifetown%20Burgers!5e0!3m2!1ssv!2sse!4v1653653397197!5m2!1ssv!2sse" height="450" style="border:0; width: -webkit-fill-available;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-        </div>
+<section class="page-hero">
+    <div class="container">
+        <p class="eyebrow reveal">Hitta oss</p>
+        <h1 class="page-hero__title reveal">Välkommen till <em>Kungsängen</em>.</h1>
+        <p class="page-hero__lead reveal"><?=functions::e($address)?></p>
     </div>
-</div>
+</section>
+
+<section class="section section--tight">
+    <div class="container findus">
+        <div class="findus__map reveal">
+            <iframe title="Karta till Knifetown Burgers" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1691.407983902509!2d17.785137976135005!3d59.7255966634627!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x465fb9b9dd7058a5%3A0x8fb2e38fc016f6ca!2sKnifetown%20Burgers!5e0!3m2!1ssv!2sse!4v1653653397197!5m2!1ssv!2sse" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+        <aside class="findus__info">
+            <div class="visit__card reveal">
+                <p class="eyebrow">Adress</p>
+                <address class="findus__address"><?=functions::e($address)?></address>
+                <a class="btn btn--primary btn--block" href="<?=functions::e(functions::directionsUrl($address))?>" target="_blank" rel="noopener">
+                    <i class="bi bi-signpost-split" aria-hidden="true"></i> Vägbeskrivning
+                </a>
+            </div>
+            <div class="visit__card reveal">
+                <p class="eyebrow">Öppettider</p>
+                <p class="status__inline status--<?=$status['state']?>">
+                    <span class="status__dot" aria-hidden="true"></span>
+                    <?=functions::e($status['label'])?> <span><?=functions::e($status['detail'])?></span>
+                </p>
+                <?php require __DIR__.'/../partials/hours.php'; ?>
+            </div>
+        </aside>
+    </div>
+</section>

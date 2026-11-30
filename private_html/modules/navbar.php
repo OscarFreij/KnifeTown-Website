@@ -1,43 +1,64 @@
-<nav class="navbar navbar-expand-xl sticky-top navbar-dark bg-dark" style="z-index:1040 !important;">
-<div class="container-fluid">
-    <a class="navbar-brand w-50" href="/">
-      <img src="static/media/images/logo.png" alt="Knifetown Burgers" width="100" height="100">
-    </a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarText" aria-controls="navbarText" aria-expanded="false" aria-label="Toggle navigation">
-      <span class="navbar-toggler-icon"></span>
-    </button>
-    <div class="collapse navbar-collapse w-100" id="navbarText">
-      <ul class="navbar-nav w-100 justify-content-evenly me-auto mb-2 mb-xl-0">
-        <li class="nav-item">
-          <a class="nav-link" href="?page=home">Hem</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="?page=menu">Meny</a>
-        </li>
-		<li class="nav-item">
-          <a class="nav-link" href="?page=about">Om&nbsp;oss</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="?page=findus">Hitta&nbsp;oss</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="?page=contact">Kontakt</a>
-        </li>
-      </ul>
-      <ul class="navbar-nav w-100 justify-content-end">
-	  	<li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle" href="#" id="currentOpeningHours" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-            <?php
-              $container->functions()->getCurrentOpeningState();
-            ?>
-          </a>
-          <ul class="dropdown-menu dropdown-menu-end dropdown-menu-dark" aria-labelledby="currentOpeningHours">
-            <?php
-              $container->functions()->getOpeningStates();
-            ?>
-          </ul>
-        </li>
-	    </ul>
+<?php
+$navItems = [
+    'home' => 'Hem',
+    'menu' => 'Meny',
+    'about' => 'Om oss',
+    'findus' => 'Hitta oss',
+    'contact' => 'Kontakt',
+];
+$navHref = fn(string $slug) => functions::url($slug);
+?>
+<header class="site-header<?=$page === 'home' ? ' is-overlay' : ''?>" data-header>
+    <div class="site-header__inner">
+        <a class="brand" href="/" aria-label="Knifetown Burgers – startsida">
+            <img src="/static/media/images/logo.png" alt="" width="56" height="56">
+            <span class="brand__name">Knifetown<span>Burgers</span></span>
+        </a>
+
+        <nav class="nav" aria-label="Huvudmeny">
+            <ul class="nav__list">
+                <?php foreach ($navItems as $slug => $label) { ?>
+                <li><a class="nav__link<?=$page === $slug ? ' is-active' : ''?>" href="<?=$navHref($slug)?>"<?=$page === $slug ? ' aria-current="page"' : ''?>><?=$label?></a></li>
+                <?php } ?>
+            </ul>
+        </nav>
+
+        <div class="site-header__actions">
+            <div class="status" data-popover>
+                <button class="status__pill status--<?=$status['state']?>" type="button" aria-expanded="false" aria-controls="hours-popover" data-popover-toggle>
+                    <span class="status__dot" aria-hidden="true"></span>
+                    <span class="status__label"><?=functions::e($status['label'])?></span>
+                    <span class="status__detail"><?=functions::e($status['detail'])?></span>
+                    <i class="bi bi-chevron-down" aria-hidden="true"></i>
+                </button>
+                <div class="status__popover" id="hours-popover" hidden data-popover-panel>
+                    <p class="status__popover-title">Öppettider</p>
+                    <?php require __DIR__.'/../partials/hours.php'; ?>
+                </div>
+            </div>
+            <a class="btn btn--primary btn--sm site-header__order" href="<?=functions::e($orderUrl)?>" target="_blank" rel="noopener">
+                Beställ <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+            </a>
+            <button class="nav-toggle" type="button" aria-label="Öppna meny" aria-expanded="false" aria-controls="mobile-nav" data-nav-toggle>
+                <span></span><span></span>
+            </button>
+        </div>
     </div>
-  </div>
-</nav>
+</header>
+
+<div class="mobile-nav" id="mobile-nav" hidden data-mobile-nav>
+    <nav aria-label="Mobilmeny">
+        <ul>
+            <?php foreach ($navItems as $slug => $label) { ?>
+            <li><a href="<?=$navHref($slug)?>"<?=$page === $slug ? ' aria-current="page"' : ''?>><?=$label?></a></li>
+            <?php } ?>
+        </ul>
+    </nav>
+    <div class="mobile-nav__footer">
+        <p class="status__inline status--<?=$status['state']?>">
+            <span class="status__dot" aria-hidden="true"></span>
+            <?=functions::e($status['label'])?> <span><?=functions::e($status['detail'])?></span>
+        </p>
+        <a class="btn btn--primary btn--block" href="<?=functions::e($orderUrl)?>" target="_blank" rel="noopener">Beställ online</a>
+    </div>
+</div>

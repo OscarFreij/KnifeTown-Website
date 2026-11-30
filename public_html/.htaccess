@@ -1,0 +1,36 @@
+# Requires "AllowOverride All" (or at least FileInfo) for this directory in the vhost.
+# When active, the site switches to clean URLs automatically (see functions::cleanUrls()).
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    SetEnv KTB_CLEAN_URLS 1
+
+    # www -> apex (canonical host)
+    RewriteCond %{HTTP_HOST} ^www\.knifetownburgers\.se$ [NC]
+    RewriteRule ^ https://knifetownburgers.se%{REQUEST_URI} [R=301,L]
+
+    # Dynamic sitemap
+    RewriteRule ^sitemap\.xml$ sitemap.php [L]
+
+    # Clean page URLs
+    RewriteRule ^(meny|om-oss|hitta-oss|kontakt)/?$ index.php?route=$1 [QSA,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/webp "access plus 1 year"
+    ExpiresByType image/jpeg "access plus 1 year"
+    ExpiresByType image/png "access plus 1 year"
+    ExpiresByType text/css "access plus 1 year"
+    ExpiresByType application/javascript "access plus 1 year"
+    ExpiresByType text/javascript "access plus 1 year"
+</IfModule>
+
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript application/json image/svg+xml application/xml
+</IfModule>
