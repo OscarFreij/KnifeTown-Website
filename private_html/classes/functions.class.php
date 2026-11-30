@@ -31,7 +31,7 @@ class functions
     #region URLs / SEO
 
     /** Public page => clean URL slug. */
-    public const ROUTES = ['home' => '', 'menu' => 'meny', 'about' => 'om-oss', 'findus' => 'hitta-oss', 'contact' => 'kontakt'];
+    public const ROUTES = ['home' => '', 'menu' => 'meny', 'about' => 'om-oss', 'findus' => 'hitta-oss', 'contact' => 'kontakt', 'privacy' => 'integritet'];
     public const SITE_URL = 'https://knifetownburgers.se';
 
     /** True when .htaccess (mod_rewrite) is active – it sets KTB_CLEAN_URLS=1. */

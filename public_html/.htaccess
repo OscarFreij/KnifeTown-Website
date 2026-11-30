@@ -13,7 +13,7 @@
     RewriteRule ^sitemap\.xml$ sitemap.php [L]
 
     # Clean page URLs
-    RewriteRule ^(meny|om-oss|hitta-oss|kontakt)/?$ index.php?route=$1 [QSA,L]
+    RewriteRule ^(meny|om-oss|hitta-oss|kontakt|integritet)/?$ index.php?route=$1 [QSA,L]
 </IfModule>
 
 <IfModule mod_headers.c>
