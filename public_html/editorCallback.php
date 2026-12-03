@@ -664,6 +664,37 @@ if (isset($_POST['cba'])) //cba stands for CallBack Action
             error_log('Unrecognized function to editorCallback');
             break;
     }
+
+    // Keep sitemap <lastmod> accurate: note which public data a successful save touched.
+    if (http_response_code() === 202)
+    {
+        $cba = $_POST['cba'];
+        $areas = [];
+        if (str_contains($cba, 'openingHours'))
+        {
+            $areas[] = 'hours';
+        }
+        elseif (preg_match('/menu|categor/i', $cba))
+        {
+            $areas[] = 'menu';
+        }
+        elseif ($cba === 'set_content' && isset($_POST['itemName']))
+        {
+            $areas[] = 'content:'.$_POST['itemName'];
+        }
+
+        if (count($areas) > 0)
+        {
+            try
+            {
+                $container->functions()->refreshLastModified($areas);
+            }
+            catch (Throwable $e)
+            {
+                error_log('refreshLastModified failed: '.$e->getMessage());
+            }
+        }
+    }
 }
 else
 {

@@ -720,6 +720,81 @@ class functions
         }
         return $this->db()->run('INSERT INTO `pageContent` (`itemName`, `content`) VALUES (?, ?)', [$itemName, $data]);
     }
+    #endregion
+
+    #region Last-modified tracking (sitemap <lastmod>)
+
+    /**
+     * Editor data each public page shows as main content, besides its own template file.
+     * Areas: 'menu', 'hours', or 'content:<registry key>'. Footer/navbar/banner data is
+     * deliberately left out – Google only wants lastmod bumped for significant changes.
+     */
+    public const PAGE_DATA_DEPENDENCIES = [
+        'home'    => ['menu', 'hours', 'content:address', 'content:homeHeroKicker', 'content:homeHeroTitle',
+                      'content:homeHeroText', 'content:homeAboutTitle', 'content:homeAboutText'],
+        'menu'    => ['menu'],
+        'findus'  => ['hours', 'content:address'],
+        'about'   => ['content:contentAbout', 'content:homeAboutText'],
+        'contact' => [],
+        'privacy' => ['content:address'],
+    ];
+
+    /** Fingerprint of the public-facing data in an area, so no-op saves don't bump lastmod. */
+    private function dataFingerprint(string $area): ?string
+    {
+        if ($area === 'menu') return md5(serialize($this->getPublicMenus()));
+        if ($area === 'hours') return md5(serialize($this->db()->select('SELECT * FROM `openingHours` ORDER BY `id` ASC')));
+        if (str_starts_with($area, 'content:')) return md5($this->getContent(substr($area, 8)));
+        return null;
+    }
+
+    /** @return array{hash: string, time: int}|null */
+    private function getLastModifiedRecord(string $area): ?array
+    {
+        $rows = $this->db()->select('SELECT `content` FROM `pageContent` WHERE `itemName` = ? LIMIT 1', ['lastmod:'.$area]);
+        if (count($rows) === 0) return null;
+        $record = json_decode((string)$rows[0]['content'], true);
+        return is_array($record) && isset($record['hash'], $record['time']) ? $record : null;
+    }
+
+    /** Called after editor saves: records the current time for each area whose public data actually changed. */
+    public function refreshLastModified(array $areas): void
+    {
+        $this->contentCache = null;
+        foreach (array_unique($areas) as $area)
+        {
+            $hash = $this->dataFingerprint($area);
+            if ($hash === null) continue;
+
+            $stored = $this->getLastModifiedRecord($area);
+            if ($stored !== null && $stored['hash'] === $hash) continue;
+
+            $json = json_encode(['hash' => $hash, 'time' => time()]);
+            if ($stored === null)
+            {
+                $this->db()->run('INSERT INTO `pageContent` (`itemName`, `content`) VALUES (?, ?)', ['lastmod:'.$area, $json]);
+            }
+            else
+            {
+                $this->db()->run('UPDATE `pageContent` SET `content` = ? WHERE `itemName` = ?', [$json, 'lastmod:'.$area]);
+            }
+        }
+    }
+
+    /** Unix time a page last changed: its template file or any editor data it depends on. */
+    public function getPageLastModified(string $page, string $templateFile): int
+    {
+        $time = @filemtime($templateFile) ?: 0;
+        foreach (self::PAGE_DATA_DEPENDENCIES[$page] ?? [] as $area)
+        {
+            $record = $this->getLastModifiedRecord($area);
+            if ($record !== null) $time = max($time, (int)$record['time']);
+        }
+        return $time ?: time();
+    }
+    #endregion
+
+    #region Formatting helpers
 
     /** "Burgare med *knivskarp* smak." -> escaped HTML with <em> accent. */
     public static function accentTitle(string $value): string
