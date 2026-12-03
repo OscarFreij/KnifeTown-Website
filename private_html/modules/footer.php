@@ -39,7 +39,7 @@
             <span class="site-footer__legal">
                 <a href="<?=functions::url('privacy')?>">Integritet &amp; cookies</a>
                 <button type="button" class="site-footer__linkbtn" data-consent-open>Cookie-inställningar</button>
-                <span>Webbplats av Oscar Freij</span>
+                <span>Webbplats av <a href="https://offthegridcg.me/" target="_blank" rel="author noopener">Oscar Freij</a></span>
             </span>
         </div>
     </div>

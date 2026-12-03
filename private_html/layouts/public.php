@@ -35,6 +35,12 @@ $schema = [
     'openingHoursSpecification' => $schemaHours,
     'sameAs' => ['https://www.instagram.com/knifetownburgers/', 'https://www.facebook.com/profile.php?id=100063505151036'],
 ];
+$siteSchema = [
+    '@context' => 'https://schema.org', '@type' => 'WebSite', 'name' => 'Knifetown Burgers',
+    'url' => functions::SITE_URL.'/', 'inLanguage' => 'sv',
+    'publisher' => ['@type' => 'Restaurant', 'name' => 'Knifetown Burgers', 'url' => functions::SITE_URL.'/'],
+    'creator' => ['@type' => 'Person', '@id' => 'https://offthegridcg.me/#person', 'name' => 'Oscar Freij', 'url' => 'https://offthegridcg.me/'],
+];
 ?><!DOCTYPE html>
 <html lang="sv">
 <head>
@@ -104,6 +110,7 @@ $schema = [
     <?php } ?>
 
     <script type="application/ld+json"><?=json_encode($schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG)?></script>
+    <script type="application/ld+json"><?=json_encode($siteSchema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG)?></script>
 </head>
 <body class="page-<?=functions::e($page)?>">
 
